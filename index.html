@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departmental Library - Home</title>
+    <link rel="stylesheet" href="css.css">
+    <style>
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 2rem; }
+
+        /* Featured Books Section */
+        .section-title { margin-bottom: 1.5rem; color: var(--primary-blue); font-size: 2rem;}
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .book-preview-card {
+            background: var(--card-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .book-preview-card:hover { transform: translateY(-5px); }
+        .book-preview-card img { max-width: 100%; height: 200px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">📚 DeptLibrary</a>
+        <div class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="catalogue.html">Catalogue</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="btn-yellow" style="padding: 0.4rem 1rem;">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header class="hero">
+            <h1>Welcome to the Programming Library</h1>
+            <p>Expand your logic, master syntax, and access top-tier software engineering resources instantly.</p>
+            <a href="catalogue.html" class="btn-yellow">Browse Catalogue</a>
+        </header>
+
+        <main>
+            <h2 class="section-title">Featured Programming Books</h2>
+            <div class="featured-grid">
+                <div class="book-preview-card">
+                    <img src="images/book1.jpg" alt="Book Cover Breakdown">
+                    <h3>Clean Code</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Robert C. Martin</p>
+                </div>
+                <div class="book-preview-card">
+                    <img src="images/book2.jpg" alt="Book Cover Breakdown">
+                    <h3>Eloquent JavaScript</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Marijn Haverbeke</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer><p>&copy; 2026 Departmental Library. All Rights Reserved.</p></footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

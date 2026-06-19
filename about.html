@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Departmental Library</title>
+    <style>
+        /* --- CORE CONFIGURATION & THEME --- */
+        :root {
+            --primary-blue: #1e3a8a;
+            --dark-blue: #0f172a;
+            --accent-yellow: #facc15;
+            --accent-yellow-hover: #eab308;
+            --bg-light: #f8fafc;
+            --card-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        .navbar {
+            background-color: var(--dark-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-logo {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-yellow);
+        }
+
+        /* --- LAYOUT HOLDER --- */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 3rem auto;
+            flex: 1;
+        }
+
+        /* --- ABOUT US LAYOUTS --- */
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-header h1 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Department Information Card */
+        .info-card {
+            background: var(--card-white);
+            border: 1px solid #e2e8f0;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2.5rem;
+        }
+
+        .info-card h2 {
+            color: var(--primary-blue);
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            margin-bottom: 1rem;
+            color: #334155;
+        }
+
+        /* Mission & Vision Grid Layout */
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .mv-box {
+            background: var(--card-white);
+            border-top: 5px solid var(--accent-yellow);
+            border-left: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 2rem;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .mv-box h3 {
+            color: var(--dark-blue);
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* --- GLOBAL FOOTER --- */
+        footer {
+            background-color: var(--dark-blue);
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 640px) {
+            .about-header h1 { font-size: 2rem; }
+            .info-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">📚 DeptLibrary</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogue.html">Catalogue</a></li>
+            <li><a href="about.html" class="active">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <header class="about-header">
+            <h1>About Our Library</h1>
+            <p>Empowering minds through computer science and programming documentation.</p>
+        </header>
+
+        <main>
+            <section class="info-card">
+                <h2>🏛️ Department Information</h2>
+                <p>Founded to assist student developers, system engineers, and research scholars, the Departmental Library hosts a robust ecosystem of foundational textbooks, legacy journals, and modern documentation resources.</p>
+                <p>Our catalog covers essential software domains including Algorithm Complexities, Advanced Database Management, Compiler Design, Distributed Systems, and Modern Frontend Engineering Frame architectures.</p>
+            </section>
+
+            <section class="mv-grid">
+                <div class="mv-box">
+                    <h3>🎯 Our Mission</h3>
+                    <p>To provide immediate, localized access to high-quality software literature, cultivating an environment where technical logic and syntax proficiency can thrive natively within our research community.</p>
+                </div>
+
+                <div class="mv-box">
+                    <h3>👁️ Our Vision</h3>
+                    <p>To evolve into a fully digitized technological knowledge hub, equipping prospective developers with the deep informational resources required to build robust solutions for modern digital challenges.</p>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Departmental Library. All Public Records Managed.</p>
+    </footer>
+
+</body>
+</html>

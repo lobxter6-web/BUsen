@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Departmental Library</title>
+    <style>
+        /* --- GLOBAL THEME: BLUE, WHITE, YELLOW --- */
+        :root {
+            --primary-blue: #1e3a8a;
+            --dark-blue: #0f172a;
+            --accent-yellow: #facc15;
+            --accent-yellow-hover: #eab308;
+            --bg-light: #f8fafc;
+            --card-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        .navbar {
+            background-color: var(--dark-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-logo {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-yellow);
+        }
+
+        /* --- LAYOUT HOLDER --- */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 3rem auto;
+            flex: 1;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-header h1 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- TWO-COLUMN GRID --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+        }
+
+        /* --- FORM SECTION --- */
+        .form-card {
+            background: var(--card-white);
+            border: 1px solid #e2e8f0;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-card h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .btn-yellow {
+            background-color: var(--accent-yellow);
+            color: var(--dark-blue);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            width: 100%;
+        }
+
+        .btn-yellow:hover {
+            background-color: var(--accent-yellow-hover);
+        }
+
+        .btn-yellow:active {
+            transform: scale(0.98);
+        }
+
+        /* --- SIDEBAR INFO --- */
+        .info-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-block {
+            background: var(--card-white);
+            border: 1px solid #e2e8f0;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-block h3 {
+            color: var(--dark-blue);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 0.5rem;
+        }
+
+        .social-links a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-yellow-hover);
+        }
+
+        /* --- GLOBAL FOOTER --- */
+        footer {
+            background-color: var(--dark-blue);
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        /* Responsive Layout Grid adjustment */
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">📚 DeptLibrary</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogue.html">Catalogue</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html" class="active">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <header class="contact-header">
+            <h1>Get In Touch</h1>
+            <p>Have questions about catalog access, borrow requests, or data records? Drop a message.</p>
+        </header>
+
+        <main class="contact-grid">
+            <section class="form-card">
+                <h2>Send Us a Message</h2>
+                <form id="contactForm" onsubmit="event.preventDefault(); alert('Your inquiry has been successfully logged!');">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">School Email Address</label>
+                        <input type="email" id="email" required placeholder="johndoe@university.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message Inquiries</label>
+                        <textarea id="message" rows="5" required placeholder="Describe your question or card retrieval issue here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-yellow">Submit Message</button>
+                </form>
+            </section>
+
+            <aside class="info-sidebar">
+                <div class="info-block">
+                    <h3>📍 Location Section</h3>
+                    <p style="color: #334155;">
+                        Faculty of Physical Sciences Complex<br>
+                        Block C, Room 204 (Second Floor)<br>
+                        Main Campus
+                    </p>
+                </div>
+
+                <div class="info-block">
+                    <h3>🌐 Connect With Us</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 0.75rem;">Follow the department channels for book drops and arrivals:</p>
+                    <div class="social-links">
+                        <a href="#">GitHub</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">Twitter/X</a>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Departmental Library. All Public Records Managed.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Library Hub & Store</title>
+    <style>
+        /* --- DESIGN SYSTEM VARIATION --- */
+        :root {
+            --primary-blue: #1e40af;
+            --dark-blue: #0f172a;
+            --accent-yellow: #facc15;
+            --accent-yellow-hover: #eab308;
+            --bg-light: #f1f5f9;
+            --card-white: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- STYLISH COMPACT NAVIGATION --- */
+        .navbar {
+            background-color: var(--dark-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 4%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-logo {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: white;
+        }
+
+        /* --- UTILITY DASHBOARD --- */
+        .dashboard-bar {
+            background: var(--card-white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #f8fafc;
+        }
+
+        .search-bar:focus {
+            outline: 2px solid var(--primary-blue);
+            background: white;
+        }
+
+        .cart-toggle-btn {
+            background-color: var(--dark-blue);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- DUAL FRAME GRID CONTROL --- */
+        .app-workspace {
+            display: flex;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-catalog {
+            flex: 1;
+            padding: 2rem 4%;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* --- MODERN BOOK DISPLAY CARD --- */
+        .book-card {
+            background: var(--card-white);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -8px rgba(0,0,0,0.1);
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        .book-cover {
+            height: 160px;
+            background: linear-gradient(45deg, #e2e8f0, #cbd5e1);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .book-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .book-author {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        .status-instock { background: #d1fae5; color: var(--success); }
+        .status-out { background: #fee2e2; color: var(--danger); }
+
+        .price-text {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 1rem 1.25rem 1.25rem 1.25rem;
+            border-top: 1px solid #f1f5f9;
+            background: #f8fafc;
+        }
+
+        /* Buttons styles */
+        .btn {
+            padding: 0.55rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s;
+        }
+        .btn-secondary { background: var(--accent-yellow); color: var(--dark-blue); }
+        .btn-secondary:hover { background: var(--accent-yellow-hover); }
+        .btn-primary { background: var(--primary-blue); color: white; }
+        .btn-primary:hover { background: var(--dark-blue); }
+        .btn-disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+
+        /* --- SIDEBAR CARTS EXPANSION SLIDER --- */
+        .cart-drawer {
+            width: 380px;
+            background: var(--card-white);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: calc(100vh - 140px);
+        }
+
+        .cart-drawer.collapsed {
+            width: 0;
+            border-left: none;
+            overflow: hidden;
+        }
+
+        .drawer-section {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .drawer-section:first-child {
+            border-bottom: 2px dashed #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark-blue);
+        }
+
+        .item-scroll-box {
+            overflow-y: auto;
+            flex: 1;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+        }
+
+        .delete-action {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .checkout-box {
+            padding-top: 0.5rem;
+        }
+
+        .footer-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: var(--dark-blue);
+            color: #64748b;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo"> 🏛️ ScienceLibraryHub</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="catalogue.html" class="active">Catalogue</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-bar">
+        <div class="search-wrapper">
+            <input type="text" class="search-bar" placeholder="Search parameters...">
+        </div>
+        <button class="cart-toggle-btn" onclick="toggleCartDrawer()">
+            🛒 View Active Carts (<span id="globalCartCount">0</span>)
+        </button>
+    </div>
+
+    <div class="app-workspace">
+        
+        <main class="main-catalog">
+            <div class="book-grid">
+                
+                <div class="book-card">
+                    <div class="card-body">
+                        <div class="book-cover">📓</div>
+                        <div class="badge status-instock">In Stock</div>
+                        <h3 class="book-title">Introduction to Algorithms</h3>
+                        <p class="book-author">Thomas H. Cormen</p>
+                        <div class="price-text">₦45,000</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary" onclick="addBorrow('1', 'Intro to Algorithms')">Borrow</button>
+                        <button class="btn btn-primary" onclick="addBuy('1', 'Intro to Algorithms', 45000)">Buy</button>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="card-body">
+                        <div class="book-cover">📙</div>
+                        <div class="badge status-instock">In Stock</div>
+                        <h3 class="book-title">Eloquent JavaScript</h3>
+                        <p class="book-author">Marijn Haverbeke</p>
+                        <div class="price-text">₦25,000</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary" onclick="addBorrow('2', 'Eloquent JS')">Borrow</button>
+                        <button class="btn btn-primary" onclick="addBuy('2', 'Eloquent JS', 25000)">Buy</button>
+                    </div>
+                </div>
+
+                <div class="book-card">
+                    <div class="card-body">
+                        <div class="book-cover">📕</div>
+                        <div class="badge status-out">Checked Out</div>
+                        <h3 class="book-title">Design Patterns</h3>
+                        <p class="book-author">Erich Gamma</p>
+                        <div class="price-text">₦38,500</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-disabled" disabled>Unavailable</button>
+                        <button class="btn btn-primary" onclick="addBuy('3', 'Design Patterns', 38500)">Buy</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <aside class="cart-drawer" id="cartDrawer">
+            
+            <div class="drawer-section">
+                <div class="section-title">
+                    <span>📋 Borrow List</span>
+                    <span id="bCountText">(0 items)</span>
+                </div>
+                <div class="item-scroll-box" id="borrowScroll">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding-top: 1rem;">Borrow sheet empty.</p>
+                </div>
+                <div class="checkout-box">
+                    <button class="btn btn-primary" style="width: 100%; background: #b45309;" id="bSubmit" disabled onclick="checkoutBorrow()">Request Rental</button>
+                </div>
+            </div>
+
+            <div class="drawer-section">
+                <div class="section-title">
+                    <span>🛒 Store Cart</span>
+                    <span id="pCountText">(0 items)</span>
+                </div>
+                <div class="item-scroll-box" id="buyScroll">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding-top: 1rem;">Cart empty.</p>
+                </div>
+                <div class="checkout-box">
+                    <div class="footer-total">
+                        <span>Total:</span>
+                        <span id="totalCostDisplay">₦0.00</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" id="pSubmit" disabled onclick="checkoutBuy()">Checkout Purchase</button>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Academic Hub System Management Core. All Assets Protected.
+    </footer>
+
+    <script>
+        let borrowItems = [];
+        let purchaseItems = [];
+
+        function toggleCartDrawer() {
+            document.getElementById('cartDrawer').classList.toggle('collapsed');
+        }
+
+        function addBorrow(id, name) {
+            if (borrowItems.some(item => item.id === id)) return;
+            borrowItems.push({ id, name });
+            renderAppCarts();
+        }
+
+        function dropBorrow(id) {
+            borrowItems = borrowItems.filter(item => item.id !== id);
+            renderAppCarts();
+        }
+
+        function addBuy(id, name, cost) {
+            const index = purchaseItems.findIndex(item => item.id === id);
+            if(index > -1) {
+                purchaseItems[index].quantity += 1;
+            } else {
+                purchaseItems.push({ id, name, cost, quantity: 1 });
+            }
+            renderAppCarts();
+        }
+
+        function dropBuy(id) {
+            purchaseItems = purchaseItems.filter(item => item.id !== id);
+            renderAppCarts();
+        }
+
+        function renderAppCarts() {
+            // Borrow List Renderer
+            const bContainer = document.getElementById('borrowScroll');
+            document.getElementById('bCountText').textContent = `(${borrowItems.length} items)`;
+            if(borrowItems.length === 0) {
+                bContainer.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding-top: 1rem;">Borrow sheet empty.</p>`;
+                document.getElementById('bSubmit').disabled = true;
+            } else {
+                document.getElementById('bSubmit').disabled = false;
+                bContainer.innerHTML = borrowItems.map(item => `
+                    <div class="item-row">
+                        <span>${item.name}</span>
+                        <button class="delete-action" onclick="dropBorrow('${item.id}')">Remove</button>
+                    </div>
+                `).join('');
+            }
+
+            // Purchase List Renderer
+            const pContainer = document.getElementById('buyScroll');
+            const totalItemsCount = purchaseItems.reduce((acc, current) => acc + current.quantity, 0);
+            document.getElementById('pCountText').textContent = `(${totalItemsCount} items)`;
+            
+            if(purchaseItems.length === 0) {
+                pContainer.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding-top: 1rem;">Cart empty.</p>`;
+                document.getElementById('totalCostDisplay').textContent = "₦0.00";
+                document.getElementById('pSubmit').disabled = true;
+            } else {
+                document.getElementById('pSubmit').disabled = false;
+                pContainer.innerHTML = purchaseItems.map(item => `
+                    <div class="item-row">
+                        <span>${item.name} (x${item.quantity})</span>
+                        <button class="delete-action" onclick="dropBuy('${item.id}')">Remove</button>
+                    </div>
+                `).join('');
+                const combinedCost = purchaseItems.reduce((acc, current) => acc + (current.cost * current.quantity), 0);
+                
+                // Formats the output currency format nicely with commas
+                document.getElementById('totalCostDisplay').textContent = `₦${combinedCost.toLocaleString()}`;
+            }
+
+            // Sync global total badge indicator 
+            document.getElementById('globalCartCount').textContent = borrowItems.length + totalItemsCount;
+        }
+
+        function checkoutBorrow() {
+            alert("Borrow confirmation requested. Bring Matric information to Desk room 204.");
+            borrowItems = [];
+            renderAppCarts();
+        }
+
+        function checkoutBuy() {
+            const combinedCost = purchaseItems.reduce((acc, current) => acc + (current.cost * current.quantity), 0);
+            alert(`Redirecting securely to process digital textbook payment gateway for ₦${combinedCost.toLocaleString()}.`);
+            purchaseItems = [];
+            renderAppCarts();
+        }
+    </script>
+</body>
+</html>
